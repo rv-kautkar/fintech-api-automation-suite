@@ -1,5 +1,5 @@
 # Fintech Wallet & Ledger API Automation Suite
-
+![Fintech API & Performance CI](https://github.com/rv-kautkar/fintech-api-automation-suite/actions/workflows/api-ci.yml/badge.svg)
 TypeScript backend quality engineering suite built with Playwright (`APIRequestContext`), Zod schema contracts, SQLite ledger verification, OWASP API security checks, and Grafana k6 load testing.
 
 To prevent CI flakiness from public sandbox APIs rate-limiting GitHub Actions runners, this repository includes a self-hosted Express + SQLite wallet ledger service (`mock-api/`) that stores monetary values in integer minor units (paise/cents) to eliminate floating-point drift. Playwright boots it automatically via `webServer` before tests run.
