@@ -35,12 +35,12 @@ jobs:
 
       - name: Install Grafana k6
         run: |
-       K6_VERSION="v0.55.0"
-       curl -fSL "https://github.com/grafana/k6/releases/download/${K6_VERSION}/k6-${K6_VERSION}-linux-amd64.tar.gz" -o k6.tar.gz
-       tar -xzf k6.tar.gz
-       sudo mv "k6-${K6_VERSION}-linux-amd64/k6" /usr/local/bin/k6
-       rm -rf k6.tar.gz "k6-${K6_VERSION}-linux-amd64"
-       k6 version
+          K6_VERSION="v0.55.0"
+          curl -fSL "https://github.com/grafana/k6/releases/download/${K6_VERSION}/k6-${K6_VERSION}-linux-amd64.tar.gz" -o k6.tar.gz
+          tar -xzf k6.tar.gz
+          sudo mv "k6-${K6_VERSION}-linux-amd64/k6" /usr/local/bin/k6
+          rm -rf k6.tar.gz "k6-${K6_VERSION}-linux-amd64"
+          k6 version
 
       - name: Start Ledger API & run k6 load gate
         run: |
