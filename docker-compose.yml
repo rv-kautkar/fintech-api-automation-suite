@@ -1,0 +1,47 @@
+services:
+  ledger-api:
+    build: .
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4100
+      DB_PATH: mock-api/data/ledger.sqlite
+    ports:
+      - "4100:4100"
+    volumes:
+      - shared-ledger:/app/mock-api/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4100/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  api-tests:
+    build: .
+    depends_on:
+      ledger-api:
+        condition: service_healthy
+    environment:
+      TEST_ENV: local
+      BASE_URL: http://ledger-api:4100
+      SKIP_WEBSERVER: "true"
+      DB_PATH: mock-api/data/ledger.sqlite
+    volumes:
+      - shared-ledger:/app/mock-api/data
+      - ./playwright-report:/app/playwright-report
+    command: ["npm", "test"]
+
+  k6-load:
+    image: grafana/k6:latest
+    depends_on:
+      ledger-api:
+        condition: service_healthy
+    environment:
+      BASE_URL: http://ledger-api:4100
+    volumes:
+      - ./performance/k6:/scripts
+      - ./reports:/reports
+    working_dir: /
+    command: ["run", "/scripts/load.js"]
+
+volumes:
+  shared-ledger:

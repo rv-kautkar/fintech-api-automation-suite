@@ -1,0 +1,96 @@
+openapi: 3.0.3
+info:
+  title: FinPay Wallet & Ledger REST API
+  version: 1.0.0
+  description: Local fintech target service for API functional, contract, security, DB integrity, and k6 load suites.
+servers:
+  - url: http://127.0.0.1:4100
+paths:
+  /health:
+    get:
+      summary: Service health probe
+      responses:
+        '200':
+          description: Service healthy
+  /api/v1/public/fx-rates:
+    get:
+      summary: Rate-limited FX exchange rates
+      responses:
+        '200':
+          description: Latest exchange rates
+        '429':
+          description: Rate limit exceeded
+  /api/v1/auth/login:
+    post:
+      summary: Authenticate account and issue JWT
+      responses:
+        '200':
+          description: Access token issued
+        '401':
+          description: Invalid credentials
+  /api/v1/wallets/{walletId}:
+    get:
+      summary: Retrieve wallet balance and account metadata
+      responses:
+        '200':
+          description: Wallet details
+        '403':
+          description: Forbidden
+        '404':
+          description: Wallet not found
+  /api/v1/transfers:
+    post:
+      summary: Execute atomic wallet-to-wallet transfer (supports Idempotency-Key)
+      responses:
+        '201':
+          description: Transfer completed
+        '200':
+          description: Idempotent replay
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden source wallet
+        '409':
+          description: Insufficient funds
+  /api/v1/transactions:
+    get:
+      summary: Paginated ledger transaction history
+      responses:
+        '200':
+          description: Transaction page returned
+        '400':
+          description: Invalid query bounds
+  /api/v1/transactions/{txId}:
+    get:
+      summary: Retrieve single transaction receipt
+      responses:
+        '200':
+          description: Transaction receipt
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+  /api/v1/transactions/{txId}/reverse:
+    post:
+      summary: Reverse a completed transfer and refund sender
+      responses:
+        '200':
+          description: Transaction reversed
+        '403':
+          description: Forbidden
+        '409':
+          description: Already reversed
+  /api/v1/statements/export:
+    post:
+      summary: Queue async account statement export
+      responses:
+        '202':
+          description: Export job queued
+  /api/v1/statements/export/{jobId}:
+    get:
+      summary: Poll statement export status
+      responses:
+        '200':
+          description: Export job state
+        '403':
+          description: Forbidden

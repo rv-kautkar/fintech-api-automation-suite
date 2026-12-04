@@ -1,0 +1,39 @@
+{
+  "name": "fintech-api-automation-suite",
+  "version": "1.0.0",
+  "description": "Fintech wallet & payment transactions API automation, contract validation, security, ledger DB, and k6 load testing suite",
+  "author": "R. V. Kautkar",
+  "private": true,
+  "scripts": {
+    "api:start": "tsx mock-api/src/server.ts",
+    "test": "playwright test",
+    "test:functional": "playwright test tests/functional",
+    "test:contract": "playwright test tests/contract",
+    "test:security": "playwright test tests/security",
+    "test:advanced": "playwright test tests/advanced",
+    "typecheck": "tsc --noEmit",
+    "k6:smoke": "k6 run performance/k6/smoke.js",
+    "k6:load": "node -e \"require('fs').mkdirSync('reports',{recursive:true})\" && k6 run performance/k6/load.js",
+    "k6:spike": "node -e \"require('fs').mkdirSync('reports',{recursive:true})\" && k6 run performance/k6/spike.js",
+    "report": "playwright show-report"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "sql.js": "^1.13.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^9.6.0",
+    "@playwright/test": "^1.51.0",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.13.10",
+    "@types/sql.js": "^1.4.9",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

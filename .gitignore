@@ -1,0 +1,11 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+reports/
+allure-results/
+allure-report/
+mock-api/data/*.sqlite
+mock-api/data/*.sqlite-tmp
+.env
+*.log
